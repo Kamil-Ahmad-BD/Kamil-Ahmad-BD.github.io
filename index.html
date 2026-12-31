@@ -373,15 +373,11 @@ button:hover{background:var(--ice);color:var(--ink)}
 
 <dialog id="view" aria-label="Photo viewer"><div class="bar"><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-go="0">Close</button></div><img alt=""><p></p></dialog>
 
-<script src="content/publications.js"></script>
-<script src="content/about.js"></script>
-<script src="content/education.js"></script>
-<script src="content/experience.js"></script>
-<script src="content/projects.js"></script>
-<script src="content/japan.js"></script>
-<script src="content/training.js"></script>
-<script src="content/leadership.js"></script>
-<script src="build-page.js"></script>
+<script>
+// Always loads the newest content files, so an edit on GitHub never meets an old copy kept by the browser
+for(const f of ['content/publications','content/about','content/education','content/experience','content/projects','content/japan','content/training','content/leadership','build-page'])
+  document.write(`<script src="${f}.js?t=${Date.now()}"><\/script>`);
+</script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

@@ -1,6 +1,7 @@
 // Builds the page from the files in content/. To change what the site says, edit those files, not this one.
 {
-const at = s => document.querySelector(s);
+// A missing place on the page is skipped, so it cannot take a whole section down
+const at = s => document.querySelector(s) ?? document.createElement('i');
 const seen = list => list.filter(x => !x.hide);
 const words = ['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const word = n => words[n] ?? String(n);
@@ -13,7 +14,7 @@ const build = (name, id, fn) => {
   catch (e) { console.error(`content/${name}.js has a problem:`, e); drop(id); }
 };
 // Takes an empty section off the page, with its menu link.
-const drop = id => { if (!id) return; at('#' + id)?.setAttribute('hidden', ''); at(`nav a[href="#${id}"]`)?.setAttribute('hidden', ''); };
+const drop = id => { if (!id) return; at('#' + id).setAttribute('hidden', ''); at(`nav a[href="#${id}"]`).setAttribute('hidden', ''); };
 
 // Photos
 const link = (p, cls, inner = '') => `<a class="${cls}" href="img/${p.file}" data-cap="${quote(p.caption)}">${inner}<img src="img/${p.file}"${
@@ -21,7 +22,7 @@ const link = (p, cls, inner = '') => `<a class="${cls}" href="img/${p.file}" dat
 const figure = p => `<figure style="--r:${p.size ? (p.size[0] / p.size[1]).toFixed(3) : 1.333}">${link(p, 'pic')}<figcaption>${p.caption}</figcaption></figure>`;
 const row = list => list?.length ? `<div class="shots">${list.map(figure).join('')}</div>` : '';
 const rows = x => row(x.photos) + row(x.secondRow);
-const table = o => Object.entries(o).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+const table = o => Object.entries(o ?? {}).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 const toggle = (label, o) => o ? `<details><summary>${label}</summary><dl>${table(o)}</dl></details>` : '';
 
 // Publications, and every count that comes from them
@@ -86,12 +87,15 @@ build('projects', 'projects', () => {
   at('.skills').innerHTML = table(skills);
 });
 
-build('japan', 'japan', () => {
+build('japan', '', () => {
   const s = japanStory;
   at('#japan .span').textContent = s.when;
   at('#japan .tale').innerHTML = s.text;
   at('#japan .steps').innerHTML = s.steps?.length ? `<h3>${s.stepsTitle}</h3><ol>${s.steps.map(x =>
     `<li><p>${x.when}</p><h4>${x.title}</h4><p>${x.text}</p></li>`).join('')}</ol>` : '';
+});
+
+build('japan', 'japan', () => {
   const days = seen(japanDays);
   at('.tabs').innerHTML = days.map(d => `<a href="#${d.id}">${d.tab}</a>`).join('');
   at('.film').innerHTML = days.map(d => `<div class="day" id="${d.id}"><div class="card${d.links ? ' press' : ''}"><p>${d.date}</p><h3>${d.title}</h3><p>${d.text}</p>${
@@ -110,7 +114,7 @@ build('japan', 'japan', () => {
 
 build('training', 'training', () => {
   const list = seen(trainings);
-  at('#trainings').outerHTML = list.map((t, i) => `<section class="train${t.photo ? '' : ' solo'}"${i ? '' : ' id="training"'}>
+  if (document.querySelector('#trainings')) at('#trainings').outerHTML = list.map((t, i) => `<section class="train${t.photo ? '' : ' solo'}"${i ? '' : ' id="training"'}>
  ${t.photo ? figure(t.photo) : ''}
  <div>
   <h2>${t.title}</h2>
