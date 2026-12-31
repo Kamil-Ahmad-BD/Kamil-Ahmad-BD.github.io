@@ -4,7 +4,7 @@
    Add:   copy the template, paste it into the list where it should appear, fill it in.
    Hide:  change  hide: false  to  hide: true
    A project with photos is shown large. One without photos is shown small, below.
-   Up to three photos fit well in one row; secondRow is optional.
+   Up to five photos fit well in one row; secondRow is optional.
 
    Photos: upload the picture into the img folder first, then write its name in file.
            caption is what people read; alt describes the picture for screen readers.
@@ -29,8 +29,6 @@ const projects = [
     photos: [
       { file: `d4-talk.webp`, caption: `Explaining the idea in Yamanashi, October 2025`, alt: `Me explaining how the app and cloud system work`, size: [1200, 900] },
       { file: `peccii.webp`, caption: `At PECCII, where I presented the paper, June 2026`, alt: `Me in a suit in front of the PECCII 2026 banner`, size: [1300, 865] },
-    ],
-    secondRow: [
       { file: `cert-peccii.webp`, caption: `My certificate of presentation, IEEE PECCII`, alt: `My certificate of presentation`, size: [1300, 927] },
       { file: `peccii-award.webp`, caption: `Receiving my certificate`, alt: `Me receiving a certificate from the session panel`, size: [1280, 960] },
       { file: `peccii-session.webp`, caption: `With the professors and moderators`, alt: `Presenters and moderators standing together`, size: [1280, 960] },

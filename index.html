@@ -203,14 +203,17 @@ figure .pic img{width:100%}
 .proof img{width:132px;flex:none}.proof b{display:block}.proof:hover b{text-decoration:underline}
 .act h3.big,.work h3.big{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
 
-.work{background:#fff;color:var(--ink);color-scheme:light}
+.work{padding-block:clamp(60px,7vw,104px);background:#fff;color:var(--ink);color-scheme:light}
 .work :focus-visible{outline-color:var(--mid)}
 .when{color:#51607f}
 .work .when{margin-top:6px}
-.work .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(28px,5vw,80px);margin:52px 0 36px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin-top:72px}
+.work .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(28px,5vw,80px);margin:36px 0 22px}.work .shots+.lead{margin-top:52px}
+.work .shots{--b:clamp(108px,12vw,170px)}
+/* On small screens the photos sit in one row that swipes sideways */
+@media(max-width:900px){.work .shots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9fb2d2 transparent;margin-inline:calc(-1*var(--edge));padding:0 var(--edge) 8px}.work .shots figure{flex:none;width:calc(var(--r)*150px)}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin-top:48px}
 .pair>div{border-top:1px solid #c3cde2;padding-top:24px}.pair p:last-child{margin-top:12px;max-width:44ch}
-.tools{margin-top:72px;font-size:1.45rem}
+.tools{margin-top:52px;font-size:1.45rem}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin-top:18px}
 .skills dt{font-weight:700}
 
