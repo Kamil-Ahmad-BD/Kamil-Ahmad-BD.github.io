@@ -36,8 +36,10 @@ build('publications', '', () => {
   // A paper whose topic is misspelt still shows, in a last group.
   const known = topics.map(t => t.topic);
   const stray = shown.filter(p => !known.includes(p.topic));
+  // The DOI is read from the paper's link
+  const doi = link => { const d = /doi\.org\/(10\..+)$/.exec(link ?? ''); return d ? ` <a class="doi" href="${link}">DOI ${d[1]}</a>` : ''; };
   const paper = p => `<article class="pub"><h3>${p.link ? `<a href="${p.link}">${p.title}</a>` : p.title}</h3>
-   <p>${p.authors.replace('Kamil Ahmad', '<b>Kamil Ahmad</b>')}</p><p class="soft">${p.venue}, ${p.year}</p></article>`;
+   <p>${p.authors.replace('Kamil Ahmad', '<b>Kamil Ahmad</b>')}</p><p class="soft">${p.venue}, ${p.year}${doi(p.link)}</p></article>`;
   const group = (id, title, text, list) => list.length ? `<div class="group" id="${id}">
   <div><h3>${title}</h3><p class="soft">${text}</p></div>
   <div>${list.map(paper).join('')}</div>
@@ -134,6 +136,9 @@ build('leadership', 'leadership', () => {
  </article>`).join('');
   return list.length > 0;
 });
+
+// Links to other sites open in a new tab, including any added later in content/
+document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 
 // Photos given without a size take their real shape once they load.
 document.querySelectorAll('img[data-measure]').forEach(i => {

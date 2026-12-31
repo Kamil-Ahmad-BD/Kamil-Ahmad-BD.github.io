@@ -130,6 +130,8 @@ summary:hover{color:var(--accent)}
 .pub h3{font-size:1.28rem;text-wrap:pretty}
 .pub h3 a{text-decoration-color:transparent;transition:text-decoration-color .2s}.pub h3 a:hover{text-decoration-color:currentColor}
 .pub p{font-size:.96rem;line-height:1.5;margin-top:6px}
+.pub .doi{display:inline-block;margin-left:14px;font-size:.9rem;color:#1a529c;text-decoration-color:#1a529c66;overflow-wrap:anywhere}.pub .doi:hover{text-decoration-color:currentColor}
+@media(max-width:640px){.pub .doi{display:block;margin:2px 0 0}}
 .pub b{font-weight:700;box-shadow:inset 0 -.5em #fff8}
 
 .japan{padding:clamp(56px,6vw,88px) 0 clamp(48px,5vw,72px)}.japan h2{font-size:clamp(2rem,3.9vw,3.2rem)}
@@ -383,9 +385,6 @@ for(const f of ['content/publications','content/about','content/education','cont
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const nav=$('nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);
 addEventListener('scroll',bar,{passive:true});bar();
-
-// Links to other sites open in a new tab, including any added later in content/
-$$('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 
 // Light and dark: dark unless the visitor chose light before
 const mode=$('.mode'),root=document.documentElement;
