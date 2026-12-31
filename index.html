@@ -6,14 +6,20 @@
 <title>Kamil Ahmad</title>
 <meta name="claude:search" content="Academic portfolio of Kamil Ahmad, who works on semiconductor thin films, renewable energy and AI. Opens on a photo of Mount Fuji with the name rising behind the mountain. Covers experience, an undergraduate thesis on thin films, publications, projects, a week in Japan told as a filmstrip, industrial training and leadership, with certificates beside the work they belong to.">
 <meta name="description" content="I am Kamil Ahmad. I work on semiconductor thin films and photodetectors. See my experience, publications and projects.">
+<meta name="theme-color" content="#0c2145">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#0c2145;--mid:#17386d;--haze:#b9d0ee;--ice:#c8e8f6;--ink:#10203f;--edge:clamp(18px,4.5vw,72px)}
+:root{--deep:#0c2145;--mid:#17386d;--haze:#b9d0ee;--ice:#c8e8f6;--ink:#10203f;--edge:clamp(18px,4.5vw,72px);
+ /* theme: the dark look is the default */
+ --page:var(--deep);--panel:var(--mid);--text:#fff;--soft:var(--haze);--accent:var(--ice);--fill:var(--ice);--on-fill:var(--ink);--fill-hover:#fff;--on-hover:var(--ink);--line:#35548a;--line-panel:#4a6aa3;--rim:#5f7fb8;--scheme:dark}
+/* theme: the light look, chosen with the button in the menu */
+.light{--page:#f4f8fd;--panel:#dce8f6;--text:#10203f;--soft:#43577b;--accent:#1a529c;--fill:#17386d;--on-fill:#fff;--fill-hover:#0c2145;--on-hover:#fff;--line:#b7c9e2;--line-panel:#a4bbda;--rim:#7d99c4;--scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:55px;background:var(--deep)}
-body{margin:0;color-scheme:dark;background:var(--deep);color:#fff;font:17px/1.6 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:55px;background:var(--page)}
+body{margin:0;color-scheme:var(--scheme);background:var(--page);color:var(--text);font:17px/1.6 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3,nav,.big{font-family:"Funnel Display",system-ui,sans-serif}
@@ -22,20 +28,20 @@ h3{font-size:1.2rem;font-weight:600;line-height:1.3}
 img{display:block;max-width:100%;height:auto}
 sub{line-height:0}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 section{padding:clamp(72px,10vw,150px) var(--edge)}
-.soft{color:var(--haze)}
+.soft{color:var(--soft)}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:12px;top:12px;background:#fff;color:var(--ink);padding:12px}
 
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;gap:4px 28px;align-items:center;padding-inline:var(--edge);overflow-x:auto;scrollbar-width:none;transition:background .25s}
-nav.on{background:var(--deep)}
+nav:not(.on){color:#fff;--accent:var(--ice)}nav.on{background:var(--page)}
 nav a{flex:none;display:flex;align-items:center;min-height:56px;text-decoration:none;font-weight:500}
-nav a:hover{color:var(--ice)}
-nav a[aria-current]{color:var(--ice);box-shadow:inset 0 -4px var(--ice)}
+nav a:hover{color:var(--accent)}
+nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -4px var(--accent)}
 /* Portrait button in the menu: opens the summary card */
 .who{flex:none;margin-right:auto;display:flex;align-items:center;gap:12px;min-height:56px;padding:0;border:0;background:none;color:inherit;font:700 17px "Funnel Display",system-ui,sans-serif;cursor:pointer}
 .who img{width:38px;height:38px;border-radius:50%;outline:2px solid var(--ice);outline-offset:-1px;transition:transform .25s}
-.who:hover,.who:active{color:var(--ice);background:none}.who:hover img{transform:scale(1.08)}
+.who:hover,.who:active{color:var(--accent);background:none}.who:hover img{transform:scale(1.08)}
 nav:not(.on) span+span,nav.on span:first-of-type{display:none}
 #card{position:fixed;inset:64px auto auto var(--edge);width:min(420px,calc(100vw - 2*var(--edge)));max-height:calc(100dvh - 80px);overflow-y:auto;margin:0;border:0;padding:24px 26px 14px;background:var(--ice);color:var(--ink);line-height:1.45;box-shadow:0 24px 60px #0817318c}
 #card :focus-visible{outline-color:var(--ink)}
@@ -48,21 +54,27 @@ nav:not(.on) span+span,nav.on span:first-of-type{display:none}
 .shut{position:absolute;top:10px;right:14px;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:600 .95rem "Funnel Sans",sans-serif;cursor:pointer}.shut:hover{text-decoration:underline;background:none;color:inherit}
 @media(prefers-reduced-motion:no-preference){#card:popover-open{animation:drop .32s cubic-bezier(.16,1,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-10px)}}}
 @media(max-width:640px){#card{padding:18px 20px 8px}#card .top{gap:14px;padding-right:0}#card .top img{width:72px}#card .big{font-size:1.4rem}#card .top p+p{font-size:.95rem}#card dl{margin-top:14px}}
-@media(max-width:1180px){nav{gap:4px 18px}.who span{display:none!important}.who{position:sticky;left:0;z-index:1}nav.on .who{background:var(--deep);box-shadow:calc(-1*var(--edge)) 0 var(--deep),12px 0 12px var(--deep)}}
+@media(max-width:1180px){nav{gap:4px 18px}.who span{display:none!important}.who{position:sticky;left:0;z-index:1}nav.on .who{background:var(--page);box-shadow:calc(-1*var(--edge)) 0 var(--page),12px 0 12px var(--page)}nav.on .mode{box-shadow:var(--edge) 0 var(--page),-12px 0 12px var(--page)}}
+/* Light and dark button */
+.mode{flex:none;position:sticky;right:0;z-index:1;display:grid;place-items:center;width:44px;min-height:44px;padding:0;border-radius:0;background:none;color:inherit}
+.mode:hover{background:none;color:var(--accent)}
+nav:not(.on) .mode{background:#0c214566;border-radius:50%}nav.on .mode{background:var(--page)}
+.mode svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.light .sun,html:not(.light) .moon{display:none}
 
 /* Hero: photo, then the name, then the land cut out of the same photo, so the name stands behind the ridge */
 .hero{position:relative;height:min(100svh,58.6vw);min-height:540px;padding:0;overflow:hidden}
 /* --drop moves photo and name down together, clear of the menu; the strip it opens is filled with mirrored sky */
 .stage{--w:max(100vw,100svh*1.705);--drop:max(0px,64px - .032*var(--w));position:absolute;top:var(--drop);left:50%;width:var(--w);aspect-ratio:2400/1408;transform:translateX(-50%);container-type:inline-size}
 .stage img{position:absolute;top:0;left:0;width:100%}
-h1{position:absolute;left:calc(50cqw - 50vw + var(--edge));top:3.2cqw;font-size:12cqw;font-weight:700;line-height:.8;letter-spacing:-.045em;white-space:nowrap}
+h1{color:#fff;position:absolute;left:calc(50cqw - 50vw + var(--edge));top:3.2cqw;font-size:12cqw;font-weight:700;line-height:.8;letter-spacing:-.045em;white-space:nowrap}
 .stage::before{content:"";position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:70px;background:url(img/hero.webp) 50% 0/100% auto;transform:scaleY(-1)}
-.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--deep) 96%)}
+.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--page) 96%)}
 .intro{position:absolute;z-index:1;right:var(--edge);bottom:clamp(20px,4vw,56px);width:min(46%,600px)}
 .intro .big{font-size:clamp(1.3rem,2.2vw,2.05rem);line-height:1.22;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
 .links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
 .links a{display:flex;align-items:center;min-height:44px;font-weight:600}
-.links a:hover{color:var(--ice)}
+.links a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  h1{animation:rise 1.5s .15s cubic-bezier(.16,1,.3,1) backwards}
@@ -74,26 +86,26 @@ h1{position:absolute;left:calc(50cqw - 50vw + var(--edge));top:3.2cqw;font-size:
 .about>img{grid-area:2/2;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .me{display:grid;gap:16px;margin:26px 0 44px;max-width:40em;line-height:1.6;text-wrap:pretty}
 .edu{margin-top:48px}
-.edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:18px;border-top:1px solid #35548a}
+.edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:18px;border-top:1px solid var(--line)}
 .edu .big{font-size:1.7rem;font-weight:600;line-height:1.1;text-align:right}
-.edu small{display:block;font:400 .85rem/1.4 "Funnel Sans",sans-serif;color:var(--haze)}
+.edu small{display:block;font:400 .85rem/1.4 "Funnel Sans",sans-serif;color:var(--soft)}
 
 .more{grid-column:1/-1;margin-top:10px}.more>p{max-width:42em;line-height:1.5}
 summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:600 1.4rem/1 "Funnel Display",sans-serif;color:var(--ice)}
+summary::after{content:"+";font:600 1.4rem/1 "Funnel Display",sans-serif;color:var(--accent)}
 [open]>summary::after{content:"\2212"}
-summary:hover{color:var(--ice)}
+summary:hover{color:var(--accent)}
 .more dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3vw,44px);padding:8px 0 10px}
-.more dt{font-weight:600}.more dd{color:var(--haze);line-height:1.5;font-size:.97rem}
-.jobs{background:var(--mid)}
-.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:18px clamp(24px,4vw,64px);padding-block:44px;border-top:1px solid #4a6aa3}
+.more dt{font-weight:600}.more dd{color:var(--soft);line-height:1.5;font-size:.97rem}
+.jobs{background:var(--panel)}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:18px clamp(24px,4vw,64px);padding-block:44px;border-top:1px solid var(--line-panel)}
 .jobs h2+.list{margin-top:52px}.job:last-child{padding-bottom:0}
 .job>.wide{grid-column:span 2;max-width:44em}
 .job h3{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;letter-spacing:-.02em}
-.job h3~p{margin-top:12px}.job h3+.soft{margin-top:6px}.job .when{color:var(--ice);font-weight:600}
+.job h3~p{margin-top:12px}.job h3+.soft{margin-top:6px}.job .when{color:var(--accent);font-weight:600}
 
-.score{display:flex;flex-wrap:wrap;gap:14px clamp(20px,3vw,44px);margin-top:18px}.score div{display:flex;flex-direction:column-reverse}.score dt{color:var(--haze);font-size:.95rem}.score dd{font:600 1.7rem/1.2 "Funnel Display",sans-serif;letter-spacing:-.02em}.score div:first-child dd{color:var(--ice);font-weight:700}
+.score{display:flex;flex-wrap:wrap;gap:14px clamp(20px,3vw,44px);margin-top:18px}.score div{display:flex;flex-direction:column-reverse}.score dt{color:var(--soft);font-size:.95rem}.score dd{font:600 1.7rem/1.2 "Funnel Display",sans-serif;letter-spacing:-.02em}.score div:first-child dd{color:var(--accent);font-weight:700}
 @media(max-width:480px){.score{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 8px}.score dt{font-size:.85rem}.score dd{font-size:1.5rem}}
 .thesis{background:var(--haze);color:var(--ink)}
 .thesis .soft{color:#2f4268}.thesis :focus-visible{outline-color:var(--ink)}
@@ -126,31 +138,31 @@ summary:hover{color:var(--ice)}
 .japan .tour{grid-area:tour;align-self:end;justify-self:start;margin-top:28px}
 .japan .proof{grid-area:cert;display:block;align-self:start;margin:6px 0 0}.japan .proof img{width:100%}.japan .proof span{display:block;margin-top:12px}
 .tabs{display:flex;gap:8px;padding:44px var(--edge) 18px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;display:flex;gap:6px;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--mid);text-decoration:none;font-family:"Funnel Display",sans-serif;transition:background .2s,color .2s}
-.tabs a[aria-current]{background:var(--ice);color:var(--ink)}
-.film{position:relative;display:flex;gap:12px;overflow-x:auto;padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-color:var(--haze) transparent;scrollbar-width:thin;padding-bottom:14px}
+.tabs a{flex:none;display:flex;gap:6px;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--panel);text-decoration:none;font-family:"Funnel Display",sans-serif;transition:background .2s,color .2s}
+.tabs a[aria-current]{background:var(--fill);color:var(--on-fill)}
+.film{position:relative;display:flex;gap:12px;overflow-x:auto;padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-color:var(--soft) transparent;scrollbar-width:thin;padding-bottom:14px}
 .day{display:flex;flex:none;gap:12px;min-width:auto}
 .day .pic{flex:none}
 .day img{height:var(--h);width:auto;max-width:none}
 .reel{position:relative;--h:clamp(300px,58vh,560px)}
-.arrow{position:absolute;top:calc(var(--h)/2);transform:translateY(-50%);width:60px;height:60px;padding:0;font-size:1.6rem;line-height:1;background:var(--ice);color:var(--ink);box-shadow:0 4px 18px #0c214580;transition:background .2s}
-.arrow:hover{background:#fff}[hidden]{display:none!important}
+.arrow{position:absolute;top:calc(var(--h)/2);transform:translateY(-50%);width:60px;height:60px;padding:0;font-size:1.6rem;line-height:1;background:var(--fill);color:var(--on-fill);box-shadow:0 4px 18px #0c214580;transition:background .2s}
+.arrow:hover{background:var(--fill-hover);color:var(--on-hover)}[hidden]{display:none!important}
 .arrow.back{left:14px}.arrow.on{right:14px}
-.tour{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 18px;border:1px solid #5f7fb8;background:none;font:600 .95rem "Funnel Sans",sans-serif;transition:background .2s,color .2s}
-.tour .count{font-weight:400;color:var(--haze)}.tour:hover .count{color:inherit}
+.tour{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 18px;border:1px solid var(--rim);background:none;color:inherit;font:600 .95rem "Funnel Sans",sans-serif;transition:background .2s,color .2s}
+.tour:hover{background:var(--fill);color:var(--on-fill)}.tour .count{font-weight:400;color:var(--soft)}.tour:hover .count{color:inherit}
 /* Every photo from Japan on one page, day by day */
-#journey{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--deep);color:#fff;overflow-y:auto;overscroll-behavior:contain}
-#journey header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding-inline:var(--edge);background:var(--deep)}
+#journey{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--page);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
+#journey header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding-inline:var(--edge);background:var(--page)}
 #journey header h2{font-size:1.3rem;letter-spacing:-.01em}
-#journey header button{min-height:44px;padding:0 20px;border:0;background:var(--ice);color:var(--ink);font:600 1rem "Funnel Sans",sans-serif;cursor:pointer}#journey header button:hover{background:#fff}
-#journey article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:26px clamp(28px,4vw,64px);margin-inline:var(--edge);padding-block:44px;border-top:1px solid #35548a}
+#journey header button{min-height:44px;padding:0 20px;border:0;background:var(--fill);color:var(--on-fill);font:600 1rem "Funnel Sans",sans-serif;cursor:pointer}#journey header button:hover{background:var(--fill-hover);color:var(--on-hover)}
+#journey article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:26px clamp(28px,4vw,64px);margin-inline:var(--edge);padding-block:44px;border-top:1px solid var(--line)}
 #journey .say{align-self:start;position:sticky;top:96px}
-#journey .say>p:first-child{color:var(--ice);font-weight:600}
+#journey .say>p:first-child{color:var(--accent);font-weight:600}
 #journey h3{font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.1;letter-spacing:-.02em;margin:4px 0 12px}
 #journey .outlets{margin-top:14px}#journey .outlets a{font-weight:600}
 .wall{display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 12px}
 .wall figure{flex:var(--r) 1 calc(var(--r)*clamp(150px,19vw,270px));max-width:min(100%,calc(var(--r)*440px))}
-.wall figcaption{color:var(--haze)}
+.wall figcaption{color:var(--soft)}
 @media(max-width:900px){.japan .lead{grid-template:"title" "text" "cert" "tour"/minmax(0,1fr)}.japan .proof{margin-top:28px;max-width:440px}.japan .tour{margin-top:22px}}
 @media(max-width:480px){.tour{padding:0 14px;font-size:.9rem}}
 @media(max-width:900px){#journey article{grid-template-columns:minmax(0,1fr);padding-block:34px}#journey .say{position:static}}
@@ -159,11 +171,14 @@ summary:hover{color:var(--ice)}
 .outlets a{display:block;padding-block:5px}
 .day .paper{display:flex;flex-direction:column;justify-content:center;gap:28px;width:min(1040px,88vw);height:var(--h);padding:clamp(14px,2vw,30px);background:#fff;color:var(--ink);text-decoration:none}
 .day .paper img{width:100%;height:auto}.paper b{display:block;font:600 1.7rem/1.2 "Funnel Display",sans-serif}
-.card{flex:none;width:min(340px,76vw);height:var(--h);background:var(--mid);padding:26px;display:flex;flex-direction:column;overflow-y:auto}
-.card p:first-child{color:var(--ice);font-weight:600}
+.card{flex:none;width:min(340px,76vw);height:var(--h);background:var(--panel);padding:26px;display:flex;flex-direction:column;overflow-y:auto}
+.card p:first-child{color:var(--accent);font-weight:600}
 .card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.08;letter-spacing:-.02em;margin-top:6px}
 .card p:last-child{margin-top:auto;padding-top:18px;line-height:1.5}
 .pic{display:block;overflow:hidden;cursor:zoom-in}
+
+/* Justified text; long words may break so that lines stay evenly spaced */
+.me p,.told div>p:first-child,.job .wide>p:not(.soft),.more>p,.lead>p,.pair p:last-child,.train h2~p:not(.soft),.act p:not(.soft){text-align:justify;hyphens:auto;hyphenate-limit-chars:8 4 4}
 
 .shots{display:flex;flex-wrap:wrap;gap:22px 12px;--b:clamp(120px,15vw,230px)}
 .shots figure{flex:var(--r) 1 calc(var(--r)*var(--b))}
@@ -188,19 +203,19 @@ figure .pic img{width:100%}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin-top:18px}
 .skills dt{font-weight:700}
 
-.train{background:var(--mid);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:center}
-.train.solo{grid-template-columns:minmax(0,1fr)}.train+.train{padding-top:0}.train details{margin-top:12px}.train dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3vw,44px);padding:8px 0 10px}.train dt{font-weight:600}.train dd{color:var(--haze);line-height:1.5;font-size:.97rem}
+.train{background:var(--panel);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.train.solo{grid-template-columns:minmax(0,1fr)}.train+.train{padding-top:0}.train details{margin-top:12px}.train dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3vw,44px);padding:8px 0 10px}.train dt{font-weight:600}.train dd{color:var(--soft);line-height:1.5;font-size:.97rem}
 .train h2+p{margin-top:16px}.train h2~p+p{margin-top:16px;max-width:42em}.train .shots{margin-top:36px}
 
-.act{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,80px);padding-block:52px;border-top:1px solid #35548a}
+.act{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,80px);padding-block:52px;border-top:1px solid var(--line)}
 .lead-x h2+.list{margin-top:52px}.act:last-child{padding-bottom:0}
 .act h3+p{margin-top:6px}.act p+p{margin-top:14px}
-.act figcaption,.train figcaption{color:var(--haze)}
+.act figcaption,.train figcaption{color:var(--soft)}
 
 
-footer{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--edge) clamp(28px,5vw,64px);background:linear-gradient(#0c2145 0,#0c214500 34%,#0c214500 45%,#0c2145e0 88%),url(img/fuji-end.webp) 50% 40%/cover}
+footer{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--edge) clamp(28px,5vw,64px);color:#fff;--accent:var(--ice);background:linear-gradient(var(--page),transparent 34%),linear-gradient(#0c214500 45%,#0c2145e0 88%),url(img/fuji-end.webp) 50% 40%/cover}
 .mail{font-family:"Funnel Display",sans-serif;font-size:clamp(1.35rem,4.6vw,3.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:14px;overflow-wrap:anywhere}
-.mail:hover{color:var(--ice)}
+.mail:hover{color:var(--accent)}
 
 #view{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
 #view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
@@ -210,6 +225,13 @@ footer{position:relative;min-height:88svh;display:flex;flex-direction:column;jus
 .bar{display:flex;gap:8px;justify-self:stretch;justify-content:flex-end;padding:12px}
 button{font:600 1rem "Funnel Display",sans-serif;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:var(--mid);color:#fff;cursor:pointer}
 button:hover{background:var(--ice);color:var(--ink)}
+
+/* Light look: the opening text stands on a corner of the page colour, so the photo stays clear */
+@media(min-width:901px) and (min-aspect-ratio:5/4){
+ .light .stage::after{display:none}
+ .light .intro{right:0;bottom:0;width:calc(min(46%,600px) + var(--edge));padding:26px var(--edge) 6px 34px;background:var(--page)}
+}
+@media(max-width:1180px){nav:not(.on) .mode{background:var(--mid)}}
 
 @media(max-aspect-ratio:5/4),(max-width:900px){
  .hero{height:auto;min-height:0}
@@ -227,7 +249,7 @@ button:hover{background:var(--ice);color:var(--ink)}
 }
 @media(max-width:640px){
  .more dl,.train dl{grid-template-columns:minmax(0,1fr)}
- .about,.about>div,.me{display:block}.me p+p{margin-top:16px}.about>img{float:right;width:38%;margin:0 0 20px 20px}.edu{clear:both;padding-top:8px}
+ .about{grid-template-columns:minmax(0,1fr) 38%;gap:0 20px;align-items:end}.about>img{grid-area:1/2}.about .me{grid-area:2/1/3/3}.about .edu{grid-area:3/1/4/3;margin-top:0}
  body{font-size:16px}
  nav{gap:4px 20px}
  .pair,.skills,.train{grid-template-columns:minmax(0,1fr)}
@@ -236,7 +258,7 @@ button:hover{background:var(--ice);color:var(--ink)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Sections"><button class="who" popovertarget="card" aria-label="My profile at a glance"><img src="img/kamil-s.webp" width="288" height="288" alt=""><span>At a glance</span><span>Kamil Ahmad</span></button><a href="#about">About</a><a href="#experience">Experience</a><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#japan">Japan</a><a href="#training">Training</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><button class="who" popovertarget="card" aria-label="My profile at a glance"><img src="img/kamil-s.webp" width="288" height="288" alt=""><span>At a glance</span><span>Kamil Ahmad</span></button><a href="#about">About</a><a href="#experience">Experience</a><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#japan">Japan</a><a href="#training">Training</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a><button class="mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></nav>
 <div id="card" popover role="dialog" aria-label="My profile at a glance">
  <button class="shut" popovertarget="card" popovertargetaction="hide">Close</button>
  <div class="top"><img src="img/kamil-s.webp" width="288" height="288" alt="My portrait"><div><p class="big">Kamil Ahmad</p><p>Engineer from Bangladesh</p></div></div>
@@ -278,7 +300,7 @@ button:hover{background:var(--ice);color:var(--ink)}
  <p class="tag">Undergraduate thesis, August 2026</p>
  <h2>From solution to a simulated infrared detector</h2>
  <div class="told">
-  <div><p>I dissolved tungsten disulfide (WS<sub>2</sub>) in a thiol–amine solution, spin-coated it onto glass, and annealed the films at three temperatures. I had my samples characterised by SEM, EDS, XRD, UV–Vis and FTIR at laboratories in Japan and Bangladesh: Tokai University, Bangladesh University of Engineering and Technology (BUET), the Bangladesh Atomic Energy Commission and the PUST chemistry laboratory. The film annealed at 300 °C was the most compact and uniform, while the bandgap kept falling as the temperature rose. I then put the lowest measured bandgap into a simulated Ag<sub>3</sub>AuS<sub>2</sub> near-infrared photodetector, where adding a BaSi<sub>2</sub> back layer raised the voltage from about 0.55 to 0.65 V.</p><p class="soft"><b>Fabrication and Characterization of WS<sub>2</sub> Thin Films Using a Thiol–Amine-Assisted Spin-Coating Method for Ag<sub>3</sub>AuS<sub>2</sub>-Based Near-Infrared Photodetector Applications</b>Supervisor: Prof. Dr. Sheikh Rashel Al Ahmed</p></div>
+  <div><p>I dissolved tungsten disulfide (WS<sub>2</sub>) in a thiol–amine solution, spin-coated it onto glass, and annealed the films at three temperatures. I had my samples characterised by SEM, EDS, XRD, UV–Vis and FTIR at laboratories in Japan and Bangladesh: Tokai University, Bangladesh University of Engineering and Technology (BUET), the Bangladesh Atomic Energy Commission and the PUST chemistry laboratory. The film annealed at 300 °C was the most compact and uniform, while the bandgap kept falling as the temperature rose. I then put the lowest measured bandgap into a simulated Ag<sub>3</sub>AuS<sub>2</sub> near-infrared photo&shy;detector, where adding a BaSi<sub>2</sub> back layer raised the voltage from about 0.55 to 0.65 V.</p><p class="soft"><b>Fabrication and Characterization of WS<sub>2</sub> Thin Films Using a Thiol–Amine-Assisted Spin-Coating Method for Ag<sub>3</sub>AuS<sub>2</sub>-Based Near-Infrared Photodetector Applications</b>Supervisor: Prof. Dr. Sheikh Rashel Al Ahmed</p></div>
   <div class="lab">
   <div class="shots">
    <figure style="--r:0.799"><a class="pic" href="img/lab-mix.webp" data-cap="The thiol–amine solution"><img src="img/lab-mix.webp" width="642" height="804" loading="lazy" alt="Beaker with a pale yellow liquid"></a><figcaption>The thiol–amine solution</figcaption></figure>
@@ -354,6 +376,15 @@ button:hover{background:var(--ice);color:var(--ink)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const nav=$('nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);
 addEventListener('scroll',bar,{passive:true});bar();
+
+// Light and dark: dark unless the visitor chose light before
+const mode=$('.mode'),root=document.documentElement;
+const paint=()=>{
+  const light=root.classList.contains('light');
+  mode.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');mode.title=mode.getAttribute('aria-label');
+  $('meta[name="theme-color"]').content=light?'#f4f8fd':'#0c2145';
+};
+mode.addEventListener('click',()=>{const light=root.classList.toggle('light');paint();try{localStorage.setItem('theme',light?'light':'dark')}catch{}});paint();
 
 // Menu: marks the section on screen
 const menu=$$('nav a').filter(a=>!a.hidden).map(a=>[a,$(a.getAttribute('href'))]).filter(m=>m[1]);
