@@ -90,7 +90,6 @@ build('japan', 'japan', () => {
   const s = japanStory;
   at('#japan .span').textContent = s.when;
   at('#japan .tale').innerHTML = s.text;
-  at('#japan .facts').innerHTML = table(s.facts);
   at('#japan .steps').innerHTML = s.steps?.length ? `<h3>${s.stepsTitle}</h3><ol>${s.steps.map(x =>
     `<li><p>${x.when}</p><h4>${x.title}</h4><p>${x.text}</p></li>`).join('')}</ol>` : '';
   const days = seen(japanDays);

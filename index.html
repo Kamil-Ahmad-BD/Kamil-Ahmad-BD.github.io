@@ -132,21 +132,19 @@ summary:hover{color:var(--accent)}
 .pub p{font-size:.96rem;line-height:1.5;margin-top:6px}
 .pub b{font-weight:700;box-shadow:inset 0 -.5em #fff8}
 
-.japan{padding-inline:0}
-.japan .lead{padding-inline:var(--edge);display:grid;grid-template:"title cert" auto "text cert" auto "tour cert" 1fr/minmax(0,1fr) clamp(240px,24vw,340px);column-gap:clamp(32px,6vw,96px)}
-.japan .lead>h2{grid-area:title}.japan .tell{grid-area:text;margin-top:18px;max-width:40em}.tell .span{color:var(--accent);font-weight:600;margin-bottom:12px}
-.japan .tour{grid-area:tour;align-self:end;justify-self:start;margin-top:28px}
-.japan .proof{grid-area:cert;display:block;align-self:start;margin:6px 0 0}.japan .proof img{width:100%}.japan .proof span{display:block;margin-top:12px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(20px,3vw,44px);margin:44px var(--edge) 0;padding-top:22px;border-top:1px solid var(--line)}
-.facts dt{color:var(--soft);font-size:.95rem}.facts dd{font-weight:600;line-height:1.4;margin-top:2px;text-wrap:pretty}
-.steps{margin:40px var(--edge) 0;padding:clamp(22px,2.6vw,36px);background:var(--panel)}
-.steps h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-.steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,3.4vw,52px);margin-top:22px}
-.steps li{position:relative;padding-top:20px;border-top:2px solid var(--accent)}
+.japan{padding:clamp(56px,6vw,88px) 0 clamp(48px,5vw,72px)}.japan h2{font-size:clamp(2rem,3.9vw,3.2rem)}
+.japan .lead{padding-inline:var(--edge);display:grid;grid-template:"title cert" auto "text cert" auto "tour cert" 1fr/minmax(0,1fr) clamp(200px,17vw,236px);column-gap:clamp(32px,6vw,96px)}
+.japan .lead>h2{grid-area:title}.japan .tell{grid-area:text;margin-top:12px;max-width:52em;line-height:1.55}.tell .span{color:var(--accent);font-weight:600;margin-bottom:6px}
+.japan .tour{grid-area:tour;align-self:end;justify-self:start;margin-top:18px}
+.japan .proof{grid-area:cert;display:block;align-self:start;margin:6px 0 0}.japan .proof img{width:100%}.japan .proof span{display:block;margin-top:8px;font-size:.92rem}
+.steps{margin:30px var(--edge) 0;padding:22px clamp(20px,2vw,28px);background:var(--panel)}
+.steps h3{font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,3.4vw,52px);margin-top:18px}
+.steps li{position:relative;padding-top:12px;border-top:2px solid var(--accent)}
 .steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.steps h4{margin:2px 0 6px;font:600 1.2rem/1.3 "Funnel Display",sans-serif}.steps li p{line-height:1.5}.steps li p:first-child{color:var(--accent);font-size:.95rem;font-weight:600}
-.daily{margin:52px var(--edge) 0;font-size:1.45rem}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps ol{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 22px 24px;border-top:0;border-left:2px solid var(--accent)}.steps li:last-child{padding-bottom:0}.steps li::before{top:6px;left:-7px}}
+.steps h4{margin:0 0 3px;font:600 1.15rem/1.3 "Funnel Display",sans-serif}.steps li p{line-height:1.45;font-size:.97rem}.steps li p:first-child{color:var(--accent);font-size:.95rem;font-weight:600}
+.days{display:flex;align-items:center;gap:26px;margin-top:30px;padding-left:var(--edge)}.daily{flex:none;font-size:1.35rem}.days .tabs{padding:0 var(--edge) 0 0}.days+.reel{margin-top:14px}
+@media(max-width:900px){.steps ol{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 16px 22px;border-top:0;border-left:2px solid var(--accent)}.steps li:last-child{padding-bottom:0}.steps li::before{top:6px;left:-7px}}
 .tabs{display:flex;gap:8px;padding:16px var(--edge) 16px;overflow-x:auto;scrollbar-width:none}
 .tabs a{flex:none;display:flex;gap:6px;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--panel);text-decoration:none;font-family:"Funnel Display",sans-serif;transition:background .2s,color .2s}
 .tabs a[aria-current]{background:var(--fill);color:var(--on-fill)}
@@ -154,12 +152,12 @@ summary:hover{color:var(--accent)}
 .day{display:flex;flex:none;gap:12px;min-width:auto}
 .day .pic{flex:none}
 .day img{height:var(--h);width:auto;max-width:none}
-.reel{position:relative;--h:clamp(240px,38vh,300px)}
+.reel{position:relative;--h:clamp(220px,31vh,250px)}
 .arrow{position:absolute;top:calc(var(--h)/2);transform:translateY(-50%);width:48px;height:48px;min-height:0;padding:0;font-size:1.3rem;line-height:1;background:var(--fill);color:var(--on-fill);box-shadow:0 4px 18px #0c214580;transition:background .2s}
 .arrow:hover{background:var(--fill-hover);color:var(--on-hover)}[hidden]{display:none!important}
 .arrow.back{left:14px}.arrow.on{right:14px}
 /* On a phone the arrows sit beside the heading, clear of the text */
-@media(max-width:640px){.arrow{top:-96px;width:44px;height:44px}.arrow.on{right:var(--edge)}.arrow.back{left:auto;right:calc(var(--edge) + 54px)}}
+@media(max-width:640px){.days{display:block}.days .tabs{margin-top:14px;padding-right:var(--edge)}.reel{--h:270px}.arrow{top:-86px;width:44px;height:44px}.arrow.on{right:var(--edge)}.arrow.back{left:auto;right:calc(var(--edge) + 54px)}}
 .tour{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 18px;border:1px solid var(--rim);background:none;color:inherit;font:600 .95rem "Funnel Sans",sans-serif;transition:background .2s,color .2s}
 .tour:hover{background:var(--fill);color:var(--on-fill)}.tour .count{font-weight:400;color:var(--soft)}.tour:hover .count{color:inherit}
 /* Every photo from Japan on one page, day by day */
@@ -175,17 +173,17 @@ summary:hover{color:var(--accent)}
 .wall{display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 12px}
 .wall figure{flex:var(--r) 1 calc(var(--r)*clamp(150px,19vw,270px));max-width:min(100%,calc(var(--r)*440px))}
 .wall figcaption{color:var(--soft)}
-@media(max-width:900px){.japan .lead{grid-template:"title" "text" "cert" "tour"/minmax(0,1fr)}.japan .proof{margin-top:28px;max-width:440px}.japan .tour{margin-top:22px}}
+@media(max-width:900px){.japan .lead{grid-template:"title" "text" "cert" "tour"/minmax(0,1fr)}.japan .proof{display:flex;margin-top:18px}.japan .proof img{width:132px}.japan .proof span{margin:0}.japan .tour{margin-top:14px}}
 @media(max-width:480px){.tour{padding:0 14px;font-size:.9rem}}
 @media(max-width:900px){#journey article{grid-template-columns:minmax(0,1fr);padding-block:34px}#journey .say{position:static}}
-.card.press{width:min(440px,84vw)}.press p a{font-weight:600}
+.card.press{width:min(470px,84vw)}.press p a{font-weight:600}
 .outlets a{display:inline-block;margin-right:12px;padding-block:2px}
-.day .paper{display:flex;flex-direction:column;justify-content:center;gap:14px;width:min(740px,88vw);height:var(--h);padding:clamp(14px,2vw,30px);background:#fff;color:var(--ink);text-decoration:none}
+.day .paper{display:flex;flex-direction:column;justify-content:center;gap:14px;width:min(600px,88vw);height:var(--h);padding:clamp(14px,2vw,30px);background:#fff;color:var(--ink);text-decoration:none}
 .day .paper img{width:100%;height:auto}.paper b{display:block;font:600 1.3rem/1.2 "Funnel Display",sans-serif}
-.card{flex:none;width:min(320px,78vw);height:var(--h);background:var(--panel);padding:20px 22px;font-size:.97rem;display:flex;flex-direction:column;overflow-y:auto}
+.card{flex:none;width:min(370px,80vw);height:var(--h);background:var(--panel);padding:16px 20px;font-size:.95rem;display:flex;flex-direction:column;overflow-y:auto}
 .card p:first-child{color:var(--accent);font-weight:600}
 .card h3{font-size:1.45rem;line-height:1.15;letter-spacing:-.02em;margin-top:2px}
-.card h3~p{margin-top:10px;line-height:1.45}
+.card h3~p{margin-top:7px;line-height:1.42}
 .pic{display:block;overflow:hidden;cursor:zoom-in}
 
 /* Justified text; long words may break so that lines stay evenly spaced */
@@ -348,10 +346,9 @@ button:hover{background:var(--ice);color:var(--ink)}
   <a class="pic proof" href="img/cert-sakura.webp" data-cap="Sakura Science Exchange Program. Certificate, November 2025"><img src="img/cert-sakura.webp" width="1300" height="936" loading="lazy" alt="My Sakura Science certificate"><span><b>Sakura Science Exchange Program</b>Certificate, November 2025</span></a>
   <button class="tour" aria-haspopup="dialog">See my whole journey in Japan<span class="count"></span></button>
  </div>
- <dl class="facts"></dl>
  <div class="steps"></div>
- <h3 class="daily">Day by day</h3>
- <div class="tabs" role="group" aria-label="Days in Japan, 2025"></div>
+ <div class="days"><h3 class="daily">Day by day</h3>
+ <div class="tabs" role="group" aria-label="Days in Japan, 2025"></div></div>
  <div class="reel">
  <div class="film" tabindex="0" role="group" aria-label="Photos by day, scroll sideways"></div>
  <button class="arrow back" aria-label="Previous photo">←</button><button class="arrow on" aria-label="Next photo">→</button>
@@ -428,9 +425,6 @@ const mark=()=>{
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 tabs.forEach((t,i)=>t.addEventListener('click',e=>{e.preventDefault();film.scrollTo({left:days[i].offsetLeft-pad(),behavior:calm.matches?'auto':'smooth'})}));
 film.addEventListener('scroll',mark,{passive:true});mark();
-
-// "In the news" in the story moves the strip to the press
-$('.facts').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const i=a?days.findIndex(d=>'#'+d.id===a.getAttribute('href')):-1;if(i<0)return;e.preventDefault();tabs[i].click();$('.daily').scrollIntoView({block:'start'})});
 
 // Arrows step through the strip one photo at a time and hide at either end
 const items=$$('.film .card,.film .pic'),back=$('.arrow.back'),on=$('.arrow.on');
