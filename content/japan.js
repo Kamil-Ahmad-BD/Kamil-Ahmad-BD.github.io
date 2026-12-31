@@ -1,4 +1,4 @@
-/* JAPAN: the filmstrip, one block for each day
+/* JAPAN: the story at the top, then the filmstrip, one block for each day
    Text stays between backticks `like this`, and every line inside { } ends with a comma.
 
    Add:   copy the template, paste it into the list where it should appear, fill it in.
@@ -21,6 +21,23 @@
     hide: false,
   },
 */
+
+const japanStory = {
+  when: `26 October to 1 November 2025, Yamanashi and Tokyo`,
+  text: `Seven of us from PUST were chosen for the Sakura Science Exchange Program, funded by the Japan Science and Technology Agency. The University of Yamanashi hosted us for a week. We went round its laboratories, joined a deep learning seminar, presented our own ideas, and saw Mount Fuji and Tokyo.`,
+  facts: {
+    "My ideathon team": `Manob Chandra Chanda, Mst. Munni Khatun and me`,
+    "Laboratories": `Optics, robotics and multimedia processing`,
+    "Seminar": `Deep neural networks`,
+    "In the news": `<a href="#press">Amar Desh, Kaler Kantho, The Daily Campus and others</a>`,
+  },
+  stepsTitle: `The idea I took to Japan became my first-author paper`,
+  steps: [
+    { when: `29 October 2025`, title: `Ideathon`, text: `We had to solve a farming problem with AI. I presented a way to spot nutrient deficiency in rice leaves.` },
+    { when: `Back home`, title: `Working model`, text: `I built a Vision Transformer that reads a photo of a leaf and names the deficiency, with 92% accuracy.` },
+    { when: `June 2026`, title: `IEEE paper`, text: `I presented it at IEEE PECCII as first author. <a href="https://doi.org/10.1109/PECCII70991.2026.11661872">Read the paper</a>` },
+  ],
+};
 
 const japanDays = [
   {

@@ -87,6 +87,12 @@ build('projects', 'projects', () => {
 });
 
 build('japan', 'japan', () => {
+  const s = japanStory;
+  at('#japan .span').textContent = s.when;
+  at('#japan .tale').innerHTML = s.text;
+  at('#japan .facts').innerHTML = table(s.facts);
+  at('#japan .steps').innerHTML = s.steps?.length ? `<h3>${s.stepsTitle}</h3><ol>${s.steps.map(x =>
+    `<li><p>${x.when}</p><h4>${x.title}</h4><p>${x.text}</p></li>`).join('')}</ol>` : '';
   const days = seen(japanDays);
   at('.tabs').innerHTML = days.map(d => `<a href="#${d.id}">${d.tab}</a>`).join('');
   at('.film').innerHTML = days.map(d => `<div class="day" id="${d.id}"><div class="card${d.links ? ' press' : ''}"><p>${d.date}</p><h3>${d.title}</h3><p>${d.text}</p>${
