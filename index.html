@@ -210,7 +210,7 @@ figure .pic img{width:100%}
 .work .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(28px,5vw,80px);margin:36px 0 22px}.work .shots+.lead{margin-top:52px}
 .work .shots{--b:clamp(108px,12vw,170px)}
 /* On small screens the photos sit in one row that swipes sideways */
-@media(max-width:900px){:is(.work,.act,.train) .shots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8ba3ca transparent;margin-inline:calc(-1*var(--edge));padding:0 var(--edge) 8px}:is(.work,.act,.train) .shots figure{flex:none;width:calc(var(--r)*150px)}}
+@media(max-width:900px){:is(.work,.train) .shots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8ba3ca transparent;margin-inline:calc(-1*var(--edge));padding:0 var(--edge) 8px}:is(.work,.train) .shots figure{flex:none;width:calc(var(--r)*150px)}}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin-top:48px}
 .pair>div{border-top:1px solid #c3cde2;padding-top:24px}.pair p:last-child{margin-top:12px;max-width:44ch}
 .tools{margin-top:52px;font-size:1.45rem}
@@ -221,10 +221,9 @@ figure .pic img{width:100%}
 .train.solo{grid-template-columns:minmax(0,1fr)}.train+.train{padding-top:0}.train details{grid-column:1/-1}.train dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3vw,44px);padding:8px 0 10px}.train dt{font-weight:600}.train dd{color:var(--soft);line-height:1.5;font-size:.97rem}
 .train h2+p{margin-top:16px}.train h2~p+p{margin-top:16px;max-width:42em}
 
-.act{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px clamp(28px,4vw,64px);padding-block:30px;border-top:1px solid var(--line)}.lead-x{padding-block:clamp(56px,6vw,88px)}
-@media(min-width:901px){.act .shots figure,.act .shots figure:only-child{flex:var(--r) 1 0;max-width:calc(var(--r)*165px)}}
-.lead-x h2+.list{margin-top:34px}.act:last-child{padding-bottom:0}
-.act h3+p{margin-top:6px}.act p+p{margin-top:8px}.act p{line-height:1.5}
+.act{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,80px);padding-block:52px;border-top:1px solid var(--line)}
+.lead-x h2+.list{margin-top:52px}.act:last-child{padding-bottom:0}
+.act h3+p{margin-top:6px}.act p+p{margin-top:14px}
 .act figcaption,.train figcaption{color:var(--soft)}
 
 

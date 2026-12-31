@@ -3,7 +3,7 @@
 
    Add:   copy the template, paste it into the list where it should appear, fill it in.
    Hide:  change  hide: false  to  hide: true
-   Up to four photos fit well in one row. Photos are optional.
+   Up to three photos fit well in one row; secondRow is optional, and so are photos.
 
    Photos: upload the picture into the img folder first, then write its name in file.
            caption is what people read; alt describes the picture for screen readers.
@@ -79,6 +79,8 @@ const activities = [
     photos: [
       { file: `cricket-team.webp`, caption: `Electric Supremacy, my cricket team`, alt: `Cricket team in blue Electric Supremacy shirts with me in the front row`, size: [1300, 975] },
       { file: `cricket.webp`, caption: `Celebrating together, January 2026`, alt: `The cricket team in blue shirts cheering`, size: [1300, 975] },
+    ],
+    secondRow: [
       { file: `football-team.webp`, caption: `Our football side, July 2026`, alt: `Football team with me kneeling in the front row`, size: [1300, 1040] },
       { file: `football.webp`, caption: `With the runners-up trophy`, alt: `Me holding up a trophy and a medal beside a lake`, size: [975, 1300] },
     ],
@@ -91,6 +93,8 @@ const activities = [
     photos: [
       { file: `debate-award.webp`, caption: `Receiving our champions’ crest`, alt: `Me and two teammates in school uniform receiving a crest`, size: [1280, 720] },
       { file: `debate-team.webp`, caption: `My debating team with the crest`, alt: `Four students and a man in a suit holding a crest and trophies`, size: [1032, 581] },
+    ],
+    secondRow: [
       { file: `quiz.webp`, caption: `Runners-up in our quiz`, alt: `Three students holding a crest`, size: [1300, 731] },
     ],
     hide: false,
