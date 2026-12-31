@@ -384,6 +384,9 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const nav=$('nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);
 addEventListener('scroll',bar,{passive:true});bar();
 
+// Links to other sites open in a new tab, including any added later in content/
+$$('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
 // Light and dark: dark unless the visitor chose light before
 const mode=$('.mode'),root=document.documentElement;
 const paint=()=>{
