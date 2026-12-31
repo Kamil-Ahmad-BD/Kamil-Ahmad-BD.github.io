@@ -116,14 +116,14 @@ build('japan', 'japan', () => {
 
 build('training', 'training', () => {
   const list = seen(trainings);
-  if (document.querySelector('#trainings')) at('#trainings').outerHTML = list.map((t, i) => `<section class="train${t.photo ? '' : ' solo'}"${i ? '' : ' id="training"'}>
- ${t.photo ? figure(t.photo) : ''}
+  if (document.querySelector('#trainings')) at('#trainings').outerHTML = list.map((t, i) => `<section class="train${t.photo || t.photos?.length ? '' : ' solo'}"${i ? '' : ' id="training"'}>
  <div>
   <h2>${t.title}</h2>
   <p class="soft">${t.when}</p>
-  <p>${t.text}</p>${toggle('What I covered', t.topics)}
-  ${rows(t)}
+  <p>${t.text}</p>
  </div>
+ ${row([t.photo, ...(t.photos ?? [])].filter(Boolean))}
+ ${toggle('What I covered', t.topics)}
 </section>`).join('');
   return list.length > 0;
 });

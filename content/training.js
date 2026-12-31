@@ -3,7 +3,7 @@
 
    Add:   copy the template, paste it into the list where it should appear, fill it in.
    Hide:  change  hide: false  to  hide: true
-   photo is the tall picture on the left. topics opens when a reader clicks it. Both are optional.
+   photo is the first picture in the row. topics opens when a reader clicks it. Both are optional.
 
    Photos: upload the picture into the img folder first, then write its name in file.
            caption is what people read; alt describes the picture for screen readers.
