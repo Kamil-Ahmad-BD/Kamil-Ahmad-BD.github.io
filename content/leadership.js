@@ -37,9 +37,9 @@ const activities = [
     role: `Joint Secretary, October 2025 – August 2026`,
     text: `I helped run exhibitions, workshops and training for members. In July 2026 I taught a session on the basics of photography myself, starting with how to compose a frame.`,
     photos: [
-      { file: `photo-session.webp`, caption: `Teaching composition, July 2026`, alt: `Me with a microphone explaining a slide to a classroom`, size: [1300, 975] },
-      { file: `photo-class.webp`, caption: `The students who came to my session`, alt: `Me speaking to a classroom full of students`, size: [1300, 975] },
-      { file: `photowalk.webp`, caption: `Our campus photowalk, November 2024`, alt: `Six members of the photographic society at a campus monument`, size: [1300, 867] },
+      { file: `photo-session.webp`, caption: `Teaching photography basics, July 2026`, alt: `Me with a microphone explaining a slide to a classroom`, size: [1300, 975] },
+      { file: `photo-class.webp`, caption: `The participants`, alt: `Me speaking to a classroom full of students`, size: [1300, 975] },
+      { file: `photowalk.webp`, caption: `Campus photowalk, November 2024`, alt: `Six members of the photographic society at a campus monument`, size: [1300, 867] },
     ],
     hide: false,
   },
